@@ -63,7 +63,7 @@ Each sensor event has the following structure:
   "temperature": 24.5,
   "humidity": 57.6
 }
-
+```
 ## Processing Logic
 
 Events are grouped by device_id
@@ -116,5 +116,6 @@ streaming architecture
 separation of concerns
 
 transition from simple pipelines to Kafka-based processing
+
 
 reproducible deployment using Docker
