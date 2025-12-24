@@ -1,0 +1,83 @@
+{
+  "window_seconds": 10,
+  "averages": {
+    "device-01": 30.81,
+    "device-02": 24.2,
+    "device-03": 23.95,
+    "device-04": 32.34,
+    "device-05": 31.64
+  },
+  "alerts": [
+    {
+      "device_id": "device-02",
+      "temperature": 93.14,
+      "ts": "2025-12-24T19:25:15.424726Z"
+    },
+    {
+      "device_id": "device-01",
+      "temperature": 106.78,
+      "ts": "2025-12-24T19:25:20.530996Z"
+    },
+    {
+      "device_id": "device-04",
+      "temperature": 82.3,
+      "ts": "2025-12-24T19:25:24.404017Z"
+    },
+    {
+      "device_id": "device-02",
+      "temperature": 103.6,
+      "ts": "2025-12-24T19:25:29.505191Z"
+    },
+    {
+      "device_id": "device-02",
+      "temperature": 82.05,
+      "ts": "2025-12-24T19:25:35.642358Z"
+    },
+    {
+      "device_id": "device-01",
+      "temperature": 92.84,
+      "ts": "2025-12-24T19:25:36.658286Z"
+    },
+    {
+      "device_id": "device-04",
+      "temperature": 107.99,
+      "ts": "2025-12-24T19:25:39.505703Z"
+    },
+    {
+      "device_id": "device-05",
+      "temperature": 97.84,
+      "ts": "2025-12-24T19:25:48.702045Z"
+    },
+    {
+      "device_id": "device-01",
+      "temperature": 92.57,
+      "ts": "2025-12-24T19:25:49.741446Z"
+    },
+    {
+      "device_id": "device-02",
+      "temperature": 80.71,
+      "ts": "2025-12-24T19:25:59.763695Z"
+    },
+    {
+      "device_id": "device-01",
+      "temperature": 100.09,
+      "ts": "2025-12-24T19:26:02.813620Z"
+    },
+    {
+      "device_id": "device-04",
+      "temperature": 90.45,
+      "ts": "2025-12-24T19:26:07.894738Z"
+    },
+    {
+      "device_id": "device-05",
+      "temperature": 101.78,
+      "ts": "2025-12-24T19:26:07.895267Z"
+    },
+    {
+      "device_id": "device-01",
+      "temperature": 84.16,
+      "ts": "2025-12-24T19:26:12.978347Z"
+    }
+  ],
+  "updated_at": "2025-12-24T19:26:16.057759Z"
+}

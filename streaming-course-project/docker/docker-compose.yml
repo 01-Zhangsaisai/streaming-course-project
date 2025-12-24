@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  kafka:
+    image: bitnami/kafka:latest
+    container_name: streaming-kafka
+    environment:
+      - KAFKA_CFG_NODE_ID=0
+      - KAFKA_CFG_PROCESS_ROLES=broker,controller
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - ALLOW_PLAINTEXT_LISTENER=yes
+    ports:
+      - "9092:9092"
+
+  producer:
+    build:
+      context: ..
+      dockerfile: producer/docker/Dockerfile
+    container_name: streaming-producer
+    depends_on:
+      - kafka
+    environment:
+      - KAFKA_BOOTSTRAP=kafka:9092
+      - TOPIC=sensor-events
+
+  processor:
+    build:
+      context: ..
+      dockerfile: processor/docker/Dockerfile
+    container_name: streaming-processor
+    depends_on:
+      - kafka
+    environment:
+      - KAFKA_BOOTSTRAP=kafka:9092
+      - TOPIC=sensor-events
+    volumes:
+      - shared-data:/data
+    working_dir: /data
+
+  web:
+    build:
+      context: ..
+      dockerfile: web/docker/Dockerfile
+    container_name: streaming-web
+    depends_on:
+      - processor
+    volumes:
+      - shared-data:/data
+    working_dir: /data
+    ports:
+      - "8000:8000"
+
+volumes:
+  shared-data:

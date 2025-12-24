@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Streaming Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .box {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    .alert {
+      color: #b00020;
+      font-weight: bold;
+    }
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📊 Streaming Dashboard</h1>
+
+<div class="box">
+  <strong>Window:</strong>
+  <span id="window"></span> seconds
+</div>
+
+<div class="box">
+  <h3>Device averages</h3>
+  <ul id="averages"></ul>
+</div>
+
+<div class="box">
+  <h3>⚠ Alerts</h3>
+  <ul id="alerts"></ul>
+</div>
+
+<script>
+async function fetchMetrics() {
+  const res = await fetch("/metrics");
+  const data = await res.json();
+
+  if (data.status === "waiting") return;
+
+  // Window
+  document.getElementById("window").textContent = data.window_seconds;
+
+  // Averages
+  const avgList = document.getElementById("averages");
+  avgList.innerHTML = "";
+  for (const [device, value] of Object.entries(data.averages)) {
+    const li = document.createElement("li");
+    li.textContent = `${device}: ${value} °C`;
+    avgList.appendChild(li);
+  }
+
+  // Alerts
+  const alertList = document.getElementById("alerts");
+  alertList.innerHTML = "";
+  for (const alert of data.alerts.slice().reverse()) {
+    const li = document.createElement("li");
+    li.className = "alert";
+    li.textContent = `[${alert.ts}] ${alert.device_id} → ${alert.temperature} °C`;
+    alertList.appendChild(li);
+  }
+}
+
+// 每 1 秒刷新一次
+setInterval(fetchMetrics, 1000);
+fetchMetrics();
+</script>
+
+</body>
+</html>
